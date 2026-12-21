@@ -1,0 +1,14 @@
+Options -MultiViews
+RewriteEngine On
+RewriteBase /
+
+# Serve existing static files and folders directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Fallback dynamic client-side tote codes (e.g., /app/totes/TL-006/) to static tote detail shell
+RewriteRule ^app/totes/[^/]+/?$ /app/totes/TL-001/index.html [L]
+
+# Custom 404 fallback
+ErrorDocument 404 /404.html
