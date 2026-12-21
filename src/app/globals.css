@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --surface-hover: #f8fafc;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --ink-subtle: #64748b;
+  --amber-lens: #f59e0b;
+  --amber-lens-hover: #d97706;
+  --amber-soft: rgba(245, 158, 11, 0.12);
+  --teal-scan: #14b8a6;
+  --teal-soft: rgba(20, 184, 166, 0.12);
+  --code-bg: #0f172a;
+  --code-ink: #f1f5f9;
+}
+
+.dark {
+  --bg: #0b0f14;
+  --surface: #131a22;
+  --surface-alt: #0f151c;
+  --surface-hover: #19222d;
+  --line: #263241;
+  --line-strong: #334357;
+  --ink: #f1f5f9;
+  --ink-muted: #8b9bb0;
+  --ink-subtle: #6b7c93;
+  --amber-lens: #f59e0b;
+  --amber-lens-hover: #d97706;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --teal-scan: #14b8a6;
+  --teal-soft: rgba(20, 184, 166, 0.14);
+  --code-bg: #090d12;
+  --code-ink: #e2e8f0;
+}
+
+@theme inline {
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-hover: var(--surface-hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-amber-lens: var(--amber-lens);
+  --color-amber-lens-hover: var(--amber-lens-hover);
+  --color-teal-scan: var(--teal-scan);
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Custom keyframes for AI Vision scanning demo */
+@keyframes scan-beam {
+  0% {
+    top: 8%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: 90%;
+    opacity: 0;
+  }
+}
+
+.animate-scan-beam {
+  animation: scan-beam 2.2s ease-in-out infinite;
+}
+
+@keyframes subtle-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+}
+
+.animate-subtle-pulse {
+  animation: subtle-pulse 2s ease-in-out infinite;
+}
+
+/* Subtle grid pattern for hero/feature accents */
+.bg-grid-pattern {
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Pure thermal black-on-white print styles */
+@media print {
+  @page {
+    margin: 0.25in;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-area {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: #ffffff !important;
+  }
+
+  .thermal-label {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #000000 !important;
+    box-shadow: none !important;
+  }
+}
