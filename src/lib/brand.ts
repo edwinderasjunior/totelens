@@ -7,7 +7,7 @@ export const BRAND = {
   domain: "totelens.local",
   license: "MIT License",
   email: "hello@totelens.local",
-  repoUrl: "https://github.com/totelens/totelens",
+  repoUrl: "https://github.com/edwinderasjunior/totelens",
   dockerCommand: "docker compose up -d",
   dockerCompose: `services:
   totelens:
