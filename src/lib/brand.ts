@@ -5,6 +5,7 @@ export const BRAND = {
   tagline: "See what’s inside without opening the lid.",
   subtitle: "Self-hosted, AI-powered storage tote & QR inventory.",
   domain: "totelens.local",
+  liveDemoUrl: "https://totelens.edwinjr.dev",
   license: "MIT License",
   email: "hello@totelens.local",
   repoUrl: "https://github.com/edwinderasjunior/totelens",

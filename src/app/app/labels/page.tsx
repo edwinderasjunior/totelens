@@ -21,7 +21,7 @@ function LabelsStudioContent() {
 
   const [totes, setTotes] = useState<Tote[]>([]);
   const [selectedCodes, setSelectedCodes] = useState<string[]>([]);
-  const [domain, setDomain] = useState<string>(BRAND.domain);
+  const [domain, setDomain] = useState<string>(BRAND.liveDemoUrl);
   const [format, setFormat] = useState<LabelFormat>("thermal-4x6");
   const [showContents, setShowContents] = useState(true);
   const [showUrl, setShowUrl] = useState(true);
@@ -98,11 +98,35 @@ function LabelsStudioContent() {
               type="text"
               value={domain}
               onChange={(e) => handleDomainChange(e.target.value)}
-              placeholder="totelens.local"
+              placeholder="https://totelens.edwinjr.dev"
               className="w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm font-mono text-ink focus:outline-none focus:border-[#F59E0B]"
             />
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => handleDomainChange(BRAND.liveDemoUrl)}
+                className={`rounded-full px-2.5 py-1 text-[10px] font-mono border transition-colors cursor-pointer ${
+                  domain.includes("totelens.edwinjr.dev")
+                    ? "border-[#14B8A6] bg-[#14B8A6]/15 text-[#14B8A6]"
+                    : "border-line bg-canvas text-ink-muted hover:text-ink"
+                }`}
+              >
+                Live Demo
+              </button>
+              <button
+                type="button"
+                onClick={() => handleDomainChange(`http://${BRAND.domain}`)}
+                className={`rounded-full px-2.5 py-1 text-[10px] font-mono border transition-colors cursor-pointer ${
+                  domain.includes(BRAND.domain)
+                    ? "border-[#F59E0B] bg-[#F59E0B]/15 text-[#F59E0B]"
+                    : "border-line bg-canvas text-ink-muted hover:text-ink"
+                }`}
+              >
+                Self-Hosted (.local)
+              </button>
+            </div>
             <p className="text-[11px] font-mono text-ink-subtle truncate">
-              Sample: {buildToteQrUrl("TL-001", domain)}
+              Scans to: {buildToteQrUrl("TL-001", domain)}
             </p>
           </div>
 
@@ -246,7 +270,7 @@ function LabelsStudioContent() {
                         <div className="flex items-start justify-between border-b-2 border-black pb-3 gap-2">
                           <div>
                             <div className="text-[10px] font-mono font-bold uppercase tracking-widest">
-                              {BRAND.name} · {domain || BRAND.domain}
+                              {BRAND.name} · {(domain || BRAND.liveDemoUrl).replace(/^https?:\/\//i, "")}
                             </div>
                             <div className="text-4xl font-mono font-extrabold tracking-tight leading-none mt-1">
                               {tote.code}

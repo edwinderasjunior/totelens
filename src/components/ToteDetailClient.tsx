@@ -37,7 +37,7 @@ function ToteDetailContent() {
   );
 
   const [totes, setTotes] = useState<Tote[]>([]);
-  const [domain, setDomain] = useState<string>(BRAND.domain);
+  const [domain, setDomain] = useState<string>(BRAND.liveDemoUrl);
   const [hydrated, setHydrated] = useState(false);
 
   const [editOpen, setEditOpen] = useState(false);

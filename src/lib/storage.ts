@@ -5,7 +5,7 @@ import type { Tote } from "./types";
 const TOTES_KEY = "totelens-totes-v1";
 const SEED_VERSION_KEY = "totelens-seed-version";
 const CURRENT_SEED_VERSION = "2";
-const DOMAIN_KEY = "totelens-domain-v1";
+const DOMAIN_KEY = "totelens-domain-v2";
 
 export function loadTotes(): Tote[] {
   if (typeof window === "undefined") return SEED_TOTES;
@@ -67,18 +67,18 @@ export function resetTotesToSeed(): Tote[] {
 }
 
 export function loadQrDomain(): string {
-  if (typeof window === "undefined") return BRAND.domain;
+  if (typeof window === "undefined") return BRAND.liveDemoUrl;
   try {
-    return window.localStorage.getItem(DOMAIN_KEY) || BRAND.domain;
+    return window.localStorage.getItem(DOMAIN_KEY) || BRAND.liveDemoUrl;
   } catch {
-    return BRAND.domain;
+    return BRAND.liveDemoUrl;
   }
 }
 
 export function saveQrDomain(domain: string): void {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(DOMAIN_KEY, domain.trim() || BRAND.domain);
+    window.localStorage.setItem(DOMAIN_KEY, domain.trim() || BRAND.liveDemoUrl);
   } catch {
     // ignore
   }
@@ -94,12 +94,18 @@ export function generateNextCode(totes: Tote[]): string {
   return `TL-${String(maxNum + 1).padStart(3, "0")}`;
 }
 
-export function buildToteQrUrl(code: string, domain: string = BRAND.domain): string {
-  const cleanDomain = domain
-    .trim()
-    .replace(/^https?:\/\//i, "")
-    .replace(/\/+$/, "");
-  return `http://${cleanDomain || BRAND.domain}/app/totes/${encodeURIComponent(code)}`;
+export function buildToteQrUrl(code: string, domain: string = BRAND.liveDemoUrl): string {
+  const raw = (domain || BRAND.liveDemoUrl).trim().replace(/\/+$/, "");
+  const hasProtocol = /^https?:\/\//i.test(raw);
+  const hostOnly = raw.replace(/^https?:\/\//i, "");
+  const isLocalHost =
+    /^(localhost|127\.0\.0\.1|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(
+      hostOnly
+    ) || /\.local(?::\d+)?$/i.test(hostOnly);
+  const baseUrl = hasProtocol
+    ? raw
+    : `${isLocalHost ? "http" : "https"}://${hostOnly || "totelens.edwinjr.dev"}`;
+  return `${baseUrl}/app/totes/${encodeURIComponent(code)}/`;
 }
 
 export function getTotalItemCount(totes: Tote[]): number {

@@ -48,7 +48,7 @@ export default function SmartLabelsFeaturePage() {
                 <div className="flex items-start justify-between border-b-2 border-black pb-3">
                   <div>
                     <div className="text-[11px] font-mono font-bold uppercase tracking-widest">
-                      {BRAND.name} · {BRAND.domain}
+                      {BRAND.name} · {BRAND.liveDemoUrl.replace(/^https?:\/\//i, "")}
                     </div>
                     <div className="text-4xl font-mono font-extrabold tracking-tight leading-none mt-1">
                       TL-001

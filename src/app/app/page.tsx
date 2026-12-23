@@ -32,7 +32,7 @@ import type { Tote, ToteItem } from "@/lib/types";
 
 export default function AppDashboardPage() {
   const [totes, setTotes] = useState<Tote[]>([]);
-  const [domain, setDomain] = useState<string>(BRAND.domain);
+  const [domain, setDomain] = useState<string>(BRAND.liveDemoUrl);
   const [hydrated, setHydrated] = useState(false);
   const [query, setQuery] = useState("");
   const [locationFilter, setLocationFilter] = useState<string>("All");
@@ -212,7 +212,7 @@ export default function AppDashboardPage() {
             { label: "Total Totes", value: hydrated ? String(totes.length) : "—", accent: "text-[#F59E0B]" },
             { label: "Indexed Items", value: hydrated ? String(totalItems) : "—", accent: "text-[#14B8A6]" },
             { label: "Locations", value: hydrated ? String(Math.max(0, locations.length - 1)) : "—", accent: "text-ink" },
-            { label: "QR Hostname", value: domain, accent: "text-ink-muted", small: true },
+            { label: "QR Hostname", value: domain.replace(/^https?:\/\//i, ""), accent: "text-ink-muted", small: true },
           ].map((stat) => (
             <div
               key={stat.label}
